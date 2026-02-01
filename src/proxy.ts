@@ -2,11 +2,13 @@ import express, { Request, Response, NextFunction } from 'express';
 import { createProxyMiddleware, RequestHandler } from 'http-proxy-middleware';
 import { v4 as uuidv4 } from 'uuid';
 import { LogStore, LogEntry } from './store';
+import { createDashboardRouter } from './dashboard';
 
 interface ProxyOptions {
   port: number;
   configPath?: string;
   dashboard?: boolean;
+  dashboardPort?: number;
 }
 
 interface ProviderConfig {
@@ -40,6 +42,10 @@ export async function startProxy(options: ProxyOptions): Promise<void> {
   app.get('/health', (req, res) => {
     res.json({ status: 'ok', version: '0.1.0' });
   });
+
+  // Dashboard
+  const dashboardRouter = createDashboardRouter(store);
+  app.use('/dashboard', dashboardRouter);
 
   // Management API
   app.get('/logs', (req, res) => {
@@ -165,6 +171,7 @@ export async function startProxy(options: ProxyOptions): Promise<void> {
   // Start server
   app.listen(options.port, () => {
     console.log(`\n✅ Proxy ready at http://localhost:${options.port}`);
+    console.log(`📊 Dashboard at http://localhost:${options.port}/dashboard`);
     console.log('\nTo use with OpenClaw, set in your config:');
     console.log(`   anthropic.baseUrl: http://localhost:${options.port}`);
     console.log('\nManagement endpoints:');
@@ -172,6 +179,7 @@ export async function startProxy(options: ProxyOptions): Promise<void> {
     console.log(`   GET  /logs       - List sessions`);
     console.log(`   GET  /logs/:id   - Get session details`);
     console.log(`   GET  /stats      - Usage statistics`);
+    console.log(`   GET  /dashboard  - Web UI`);
   });
 }
 

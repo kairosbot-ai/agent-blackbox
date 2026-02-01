@@ -100,12 +100,18 @@ program
 
 program
   .command('dashboard')
-  .description('Start the web dashboard')
-  .option('-p, --port <port>', 'Dashboard port', '3000')
+  .description('Open the web dashboard')
+  .option('-p, --port <port>', 'Proxy port (dashboard is at /dashboard)', '8080')
   .action(async (options) => {
-    console.log(`📊 Dashboard starting at http://localhost:${options.port}`);
-    // TODO: Implement dashboard
-    console.log('Dashboard not yet implemented. Coming in Phase 2!');
+    const url = `http://localhost:${options.port}/dashboard`;
+    console.log(`📊 Dashboard available at ${url}`);
+    console.log('\nMake sure the proxy is running: agent-blackbox start');
+    
+    // Try to open in browser
+    const { exec } = await import('child_process');
+    const platform = process.platform;
+    const cmd = platform === 'darwin' ? 'open' : platform === 'win32' ? 'start' : 'xdg-open';
+    exec(`${cmd} ${url}`);
   });
 
 program.parse();
