@@ -85,6 +85,11 @@ program
       ? store.getSession(options.session)
       : store.exportAll();
     
+    if (!data) {
+      console.error('No data found');
+      process.exit(1);
+    }
+    
     const output = options.format === 'csv' 
       ? store.toCSV(data)
       : JSON.stringify(data, null, 2);

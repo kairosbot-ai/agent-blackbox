@@ -160,7 +160,7 @@ export class LogStore {
     const params: any[] = [];
 
     if (options.today) {
-      query += ' WHERE DATE(timestamp) = DATE("now")';
+      query += " WHERE DATE(timestamp) = DATE('now')";
     }
 
     query += ' ORDER BY timestamp DESC';
@@ -181,13 +181,13 @@ export class LogStore {
     
     switch (period) {
       case 'today':
-        whereClause = 'WHERE DATE(timestamp) = DATE("now")';
+        whereClause = "WHERE DATE(timestamp) = DATE('now')";
         break;
       case 'week':
-        whereClause = 'WHERE timestamp >= DATE("now", "-7 days")';
+        whereClause = "WHERE timestamp >= DATE('now', '-7 days')";
         break;
       case 'month':
-        whereClause = 'WHERE timestamp >= DATE("now", "-30 days")';
+        whereClause = "WHERE timestamp >= DATE('now', '-30 days')";
         break;
       default:
         whereClause = '';

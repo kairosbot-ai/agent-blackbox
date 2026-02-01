@@ -685,13 +685,22 @@ function getDashboardHTML(): string {
       const truncated = content.length > maxLen;
       const displayContent = truncated ? content.slice(0, maxLen) + '...' : content;
       
+      const msgId = 'msg-' + Math.random().toString(36).slice(2, 10);
+      
       return \`
         <div class="message">
           <span class="message-role \${msg.role}">\${msg.role}</span>
-          <div class="message-content">\${displayContent}</div>
-          \${truncated ? \`<button class="expand-btn" onclick="this.previousElementSibling.textContent = \\\`\${escapeHtml(content).replace(/`/g, '\\\\`')}\\\`; this.remove()">Show full message</button>\` : ''}
+          <div class="message-content" id="\${msgId}">\${displayContent}</div>
+          \${truncated ? \`<button class="expand-btn" data-full="\${encodeURIComponent(content)}" onclick="expandMessage(this, '\${msgId}')">Show full message</button>\` : ''}
         </div>
       \`;
+    }
+    
+    function expandMessage(btn, msgId) {
+      const el = document.getElementById(msgId);
+      const full = decodeURIComponent(btn.dataset.full);
+      el.textContent = full;
+      btn.remove();
     }
     
     function formatResponseContent(content) {

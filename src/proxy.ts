@@ -148,7 +148,7 @@ export async function startProxy(options: ProxyOptions): Promise<void> {
           res.writeHead(proxyRes.statusCode || 200, proxyRes.headers);
         },
 
-        error: (err, req: Request, res) => {
+        error: (err, req: Request, res: any) => {
           const requestId = (req as any).blackboxId;
           console.error(`Proxy error for ${requestId}:`, err.message);
           
@@ -157,8 +157,8 @@ export async function startProxy(options: ProxyOptions): Promise<void> {
             stack: err.stack,
           });
 
-          if (!res.headersSent) {
-            (res as Response).status(502).json({ error: 'Proxy error', message: err.message });
+          if (res && typeof res.status === 'function' && !res.headersSent) {
+            res.status(502).json({ error: 'Proxy error', message: err.message });
           }
         },
       },

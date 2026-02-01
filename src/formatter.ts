@@ -1,12 +1,19 @@
 import { LogEntry, SessionSummary, Stats } from './store';
 
+function isLogEntry(entry: LogEntry | SessionSummary): entry is LogEntry {
+  return 'request' in entry;
+}
+
 export function formatLog(entry: LogEntry | SessionSummary): string {
   const lines: string[] = [];
   
   // Header
-  const status = 'response' in entry 
-    ? (entry.response?.statusCode || 'pending')
-    : entry.status;
+  let status: string | number;
+  if (isLogEntry(entry)) {
+    status = entry.response?.statusCode || 'pending';
+  } else {
+    status = entry.status;
+  }
   
   const statusEmoji = status === 'success' || (typeof status === 'number' && status < 300) 
     ? '✅' 
@@ -17,9 +24,9 @@ export function formatLog(entry: LogEntry | SessionSummary): string {
   lines.push(`${statusEmoji} ${entry.id.slice(0, 8)}... [${entry.provider}] ${entry.timestamp}`);
   
   // Metrics
-  const latency = 'response' in entry ? entry.response?.latencyMs : entry.latencyMs;
-  const inputTokens = 'response' in entry ? entry.response?.usage?.inputTokens : entry.inputTokens;
-  const outputTokens = 'response' in entry ? entry.response?.usage?.outputTokens : entry.outputTokens;
+  const latency = isLogEntry(entry) ? entry.response?.latencyMs : entry.latencyMs;
+  const inputTokens = isLogEntry(entry) ? entry.response?.usage?.inputTokens : entry.inputTokens;
+  const outputTokens = isLogEntry(entry) ? entry.response?.usage?.outputTokens : entry.outputTokens;
   
   const metrics: string[] = [];
   if (latency) metrics.push(`${latency}ms`);
