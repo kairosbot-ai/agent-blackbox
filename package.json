@@ -1,0 +1,52 @@
+{
+  "name": "agent-blackbox",
+  "version": "0.1.0",
+  "description": "LLM API proxy for agent observability — captures full prompts, completions, and tool calls",
+  "main": "dist/index.js",
+  "bin": {
+    "agent-blackbox": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js start",
+    "dev": "ts-node src/cli.ts start",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts"
+  },
+  "keywords": [
+    "llm",
+    "proxy",
+    "observability",
+    "openclaw",
+    "agent",
+    "audit",
+    "anthropic",
+    "openai"
+  ],
+  "author": "kairosbot-ai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kairosbot-ai/agent-blackbox.git"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "express": "^4.18.2",
+    "http-proxy-middleware": "^2.0.6",
+    "uuid": "^9.0.0",
+    "yaml": "^2.3.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@types/uuid": "^9.0.7",
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
